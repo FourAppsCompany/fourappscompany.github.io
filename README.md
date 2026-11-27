@@ -26,10 +26,13 @@ python3 -m http.server 8765
 
 Then open http://127.0.0.1:8765
 
-## Publish on GitHub Pages
+## Publishing
 
-1. Create a repository. For the cleanest URL, create a free GitHub organization called e.g. `fourapps` and name the repo `fourapps.github.io` → the site lives at `https://fourapps.github.io/`.
-   (A repo with any other name works too, at `https://<owner>.github.io/<repo>/`; everything except the 404 page uses relative links.)
-2. Push this folder to the repo's `main` branch.
-3. Repo **Settings → Pages → Build and deployment**: Source "Deploy from a branch", branch `main`, folder `/ (root)`.
-4. Optional custom domain: add it under Settings → Pages and point your DNS at GitHub.
+Live at **https://fourappscompany.github.io**, served by GitHub Pages from the `main` branch of
+`FourAppsCompany/fourappscompany.github.io`. Every push to `main` redeploys within a minute or two:
+
+```bash
+git add -A && git commit -m "Update site" && git push
+```
+
+A custom domain can be added under the repo's Settings → Pages.
