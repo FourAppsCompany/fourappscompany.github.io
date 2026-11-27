@@ -555,3 +555,7 @@ html.a11y-spacing h1, html.a11y-spacing h2, html.a11y-spacing h3 { line-height: 
   .a11y-panel { left: 12px; bottom: 76px; }
 }
 @media print { .a11y-btn, .a11y-panel, .score { display: none !important; } }
+
+/* Anchored headings clear the sticky header; wide legal tables scroll sideways instead of squashing */
+[id] { scroll-margin-top: 90px; }
+.prose th, .prose td { min-width: 130px; }
