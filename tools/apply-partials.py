@@ -1,4 +1,6 @@
-"""Fills the shared head, header, footer and store buttons into every page.
+"""Bump ASSET versions (?v=N in HEAD) after changing CSS/JS so browsers fetch the new files.
+
+Fills the shared head, header, footer and store buttons into every page.
 
 Run once after editing a partial below:  python3 tools/apply-partials.py
 Pages keep the filled-in HTML between <!--@name--> and <!--/@name--> markers,
@@ -14,9 +16,9 @@ HEAD = """<script>try{var a=JSON.parse(localStorage.getItem("fa-a11y")||"{}"),d=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{P}assets/css/site.css">
-<script src="{P}assets/js/links.js" defer></script>
-<script src="{P}assets/js/site.js" defer></script>"""
+<link rel="stylesheet" href="{P}assets/css/site.css?v=4">
+<script src="{P}assets/js/links.js?v=4" defer></script>
+<script src="{P}assets/js/site.js?v=4" defer></script>"""
 
 LOGO = """<svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="2.5" y="2.5" width="16" height="16" rx="5" fill="#ff9f1c"/><rect x="21.5" y="2.5" width="16" height="16" rx="5" fill="#5ccf5a"/><rect x="2.5" y="21.5" width="16" height="16" rx="5" fill="#2e8bff"/><rect x="21.5" y="21.5" width="16" height="16" rx="8" fill="#ffc233"/></svg>"""
 

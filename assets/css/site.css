@@ -559,3 +559,20 @@ html.a11y-spacing h1, html.a11y-spacing h2, html.a11y-spacing h3 { line-height: 
 /* Anchored headings clear the sticky header; wide legal tables scroll sideways instead of squashing */
 [id] { scroll-margin-top: 90px; }
 .prose th, .prose td { min-width: 130px; }
+
+/* ---------- No sideways scrolling on phones ---------- */
+/* Grid columns may shrink below their content (tables scroll inside, text wraps) */
+.doc-grid > *, .split > *, .hero .wrap > *, .platforms .wrap > *, .app-hero .wrap > *, .site-footer .grid > * { min-width: 0; }
+/* Hidden radio buttons stay inside their pill instead of off-screen */
+.app-picker label { position: relative; }
+.app-picker input { left: 0; top: 0; width: 1px; height: 1px; }
+/* Safety net: anything decorative that pokes past the edge (tilted band, clouds) is cut off, not scrollable.
+   clip (unlike hidden) keeps the sticky header working. */
+html { overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+main { overflow-x: hidden; }
+@supports (overflow: clip) { main { overflow-x: clip; } }
+.doc-grid, .split, .platforms .wrap, .hero .wrap, .app-hero .wrap { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 761px) { .hero .wrap { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } .app-hero .wrap { grid-template-columns: auto minmax(0, 1fr); } }
+@media (min-width: 981px) { .doc-grid { grid-template-columns: 240px minmax(0, 1fr); } .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .platforms .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } }
+@media (max-width: 380px) { h1 { font-size: 2.15rem; } .hero h1 { font-size: 2.3rem; } }

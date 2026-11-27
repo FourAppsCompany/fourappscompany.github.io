@@ -258,7 +258,7 @@
   var A11Y_KEY = "fa-a11y";
   var a11y = {};
   try { a11y = JSON.parse(localStorage.getItem(A11Y_KEY) || "{}") || {}; } catch (e) { a11y = {}; }
-  var root = (function () { var s = document.querySelector('link[href$="assets/css/site.css"]'); return s ? s.getAttribute("href").replace("assets/css/site.css", "") : ""; })();
+  var root = (function () { var s = document.querySelector('link[href*="assets/css/site.css"]'); return s ? s.getAttribute("href").replace(/assets\/css\/site\.css.*$/, "") : ""; })();
   var ico = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
   var OPTS = [
     ["contrast", "High contrast", '<circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>'],
