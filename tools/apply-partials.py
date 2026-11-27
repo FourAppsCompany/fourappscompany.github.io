@@ -8,7 +8,8 @@ import pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-HEAD = """<link rel="icon" href="{P}assets/img/favicon.svg" type="image/svg+xml">
+HEAD = """<script>try{var a=JSON.parse(localStorage.getItem("fa-a11y")||"{}"),d=document.documentElement;if(a.size)d.setAttribute("data-a11y-size",a.size);["contrast","still","links","font","spacing"].forEach(function(k){if(a[k])d.classList.add("a11y-"+k)})}catch(e){}</script>
+<link rel="icon" href="{P}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{P}assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,12 +56,15 @@ FOOTER = """<footer class="site-footer">
           <li><a href="{P}#studio">Studio</a></li>
           <li><a href="{P}support/">Support</a></li>
           <li><a href="{P}privacy/">Privacy Policy</a></li>
+          <li><a href="{P}terms/">Terms and Conditions</a></li>
+          <li><a href="{P}accessibility/">Accessibility</a></li>
           <li><a href="{P}#contact">Contact</a></li>
         </ul>
       </div>
     </div>
     <div class="legal">
       <span>&copy; <span data-year>2026</span> FourApps. All rights reserved.</span>
+      <span><a href="{P}terms/">Terms</a> · <a href="{P}privacy/">Privacy</a> · <a href="{P}accessibility/">Accessibility</a></span>
       <span>App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</span>
     </div>
   </div>

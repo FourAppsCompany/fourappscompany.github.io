@@ -10,11 +10,14 @@ Static marketing site for FourApps (Tiny Trouble, Roll It!, Pand Ot). No build s
 | Pand Ot | `/pandot/` | Pand Ot's Marketing URL |
 | Support | `/support/` | App Store **Support URL** (required) |
 | Privacy Policy | `/privacy/` | App Store / Google Play **Privacy Policy URL** (required) |
+| Terms and Conditions | `/terms/` | App Store **License Agreement** link, Google Play website terms |
+| Accessibility Statement | `/accessibility/` | Accessibility statement (Israeli IS 5568 / WCAG 2.1 AA) |
 
 ## Common edits
 
 - **Store links:** `assets/js/links.js`. Empty links show "Coming soon".
 - **Header, footer, store buttons:** edit the partials in `tools/apply-partials.py`, then run `python3 tools/apply-partials.py`.
+- **Accessibility settings panel:** built in `assets/js/site.js`; choices saved in `localStorage` (`fa-a11y`) and applied before paint by the inline script in the head partial. Styles at the end of `site.css`.
 - **Styles:** `assets/css/site.css` (colour tokens at the top).
 - **Privacy policy:** `privacy/index.html`. Update the effective date when you change it, and re-check it whenever an app adds an SDK.
 

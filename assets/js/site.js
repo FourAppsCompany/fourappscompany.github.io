@@ -2,7 +2,8 @@
   "use strict";
   var doc = document.documentElement;
   doc.classList.remove("no-js");
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var reduced = motionQuery.matches || doc.classList.contains("a11y-still");
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -252,6 +253,69 @@
       location.href = "mailto:" + form.getAttribute("data-email") + "?subject=" + encodeURIComponent("[" + app + "] " + topic) + "&body=" + encodeURIComponent(body);
     });
   }
+
+  /* Accessibility settings: button + panel, choices saved in localStorage (applied early by the inline head script) */
+  var A11Y_KEY = "fa-a11y";
+  var a11y = {};
+  try { a11y = JSON.parse(localStorage.getItem(A11Y_KEY) || "{}") || {}; } catch (e) { a11y = {}; }
+  var root = (function () { var s = document.querySelector('link[href$="assets/css/site.css"]'); return s ? s.getAttribute("href").replace("assets/css/site.css", "") : ""; })();
+  var ico = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
+  var OPTS = [
+    ["contrast", "High contrast", '<circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>'],
+    ["still", "Stop animations", '<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>'],
+    ["links", "Highlight links", '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'],
+    ["font", "Readable font", '<path d="M4 19l5-14h1l5 14M6 14h7"/><path d="M17 12h4M19 10v9"/>'],
+    ["spacing", "Line spacing", '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 4v16M2.5 6L4 4l1.5 2M2.5 18L4 20l1.5-2"/>']
+  ];
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "a11y-btn";
+  btn.setAttribute("aria-label", "Accessibility settings"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "a11y-panel");
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.2" r="2.2"/><path d="M4.5 7.6c-.6-.2-1.2.1-1.4.7-.2.6.1 1.2.7 1.4L9 11.3v3.3l-2.1 6.1c-.2.6.1 1.2.7 1.4.6.2 1.2-.1 1.4-.7L11 16h2l2 5.4c.2.6.8.9 1.4.7.6-.2.9-.8.7-1.4L15 14.6v-3.3l5.2-1.6c.6-.2.9-.8.7-1.4-.2-.6-.8-.9-1.4-.7L13.7 9h-3.4z"/></svg>';
+  var panel = document.createElement("div");
+  panel.id = "a11y-panel"; panel.className = "a11y-panel";
+  panel.setAttribute("role", "dialog"); panel.setAttribute("aria-labelledby", "a11y-title"); panel.setAttribute("aria-hidden", "true");
+  panel.innerHTML =
+    '<h2 id="a11y-title">Accessibility</h2><p class="small">Adjust the site to suit you. Saved on this device.</p>' +
+    '<div class="a11y-size" role="group" aria-label="Text size">' +
+    '<button type="button" class="a11y-opt" data-size="0" aria-label="Default text size">A</button>' +
+    '<button type="button" class="a11y-opt" data-size="1" aria-label="Larger text" style="font-size:1.1rem">A+</button>' +
+    '<button type="button" class="a11y-opt" data-size="2" aria-label="Largest text" style="font-size:1.3rem">A++</button></div>' +
+    '<div class="a11y-opts">' + OPTS.map(function (o) { return '<button type="button" class="a11y-opt" data-opt="' + o[0] + '" aria-pressed="false">' + ico(o[2]) + o[1] + "</button>"; }).join("") +
+    '<button type="button" class="a11y-opt" data-reset>' + ico('<path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.6"/><path d="M4 4v4.6h4.6"/>') + "Reset all</button></div>" +
+    '<div class="a11y-foot"><a href="' + root + 'accessibility/">Accessibility statement</a><button type="button" class="btn btn-sm" data-close>Close</button></div>';
+  document.body.appendChild(panel);
+  document.body.appendChild(btn);
+
+  function applyA11y() {
+    if (a11y.size) doc.setAttribute("data-a11y-size", a11y.size); else doc.removeAttribute("data-a11y-size");
+    OPTS.forEach(function (o) { doc.classList.toggle("a11y-" + o[0], !!a11y[o[0]]); });
+    $$("[data-opt]", panel).forEach(function (b) { b.setAttribute("aria-pressed", !!a11y[b.getAttribute("data-opt")]); });
+    $$("[data-size]", panel).forEach(function (b) { b.setAttribute("aria-pressed", String(a11y.size || 0) === b.getAttribute("data-size")); });
+    reduced = motionQuery.matches || !!a11y.still;
+    clearInterval(timer); if (!reduced && slides.length) auto();
+    try { localStorage.setItem(A11Y_KEY, JSON.stringify(a11y)); } catch (e) {}
+  }
+  function openPanel(open) {
+    panel.classList.toggle("open", open);
+    panel.setAttribute("aria-hidden", !open);
+    btn.setAttribute("aria-expanded", open);
+    if (open) { var first = panel.querySelector("button"); if (first) first.focus(); } else btn.focus();
+  }
+  btn.addEventListener("click", function () { openPanel(!panel.classList.contains("open")); });
+  panel.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-close")) return openPanel(false);
+    if (b.hasAttribute("data-reset")) a11y = {};
+    else if (b.hasAttribute("data-size")) a11y.size = +b.getAttribute("data-size") || 0;
+    else { var k = b.getAttribute("data-opt"); a11y[k] = !a11y[k]; }
+    applyA11y();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && panel.classList.contains("open")) openPanel(false); });
+  document.addEventListener("click", function (e) {
+    if (panel.classList.contains("open") && !panel.contains(e.target) && !btn.contains(e.target)) { panel.classList.remove("open"); panel.setAttribute("aria-hidden", "true"); btn.setAttribute("aria-expanded", "false"); }
+  });
+  $$("[data-open-a11y]").forEach(function (b) { b.addEventListener("click", function (e) { e.stopPropagation(); openPanel(true); }); });
+  applyA11y();
 
   /* Footer year */
   $$("[data-year]").forEach(function (y) { y.textContent = new Date().getFullYear(); });
